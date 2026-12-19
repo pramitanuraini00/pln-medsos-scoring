@@ -8,7 +8,7 @@ from sqlalchemy import create_engine
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Baca file .env dari folder utama project
+# Membaca konfigurasi .env
 load_dotenv(ROOT / ".env")
 
 
@@ -23,15 +23,17 @@ def _database_url() -> str:
 
     if not url:
         raise RuntimeError(
-            "DATABASE_URL belum tersedia. Periksa file .env atau Streamlit Secrets."
+            "DATABASE_URL tidak ditemukan. Periksa konfigurasi Supabase."
         )
 
-    return url.replace("postgres://", "postgresql://", 1)
+    url = url.replace("postgres://", "postgresql://", 1)
+    return url
 
 
 @st.cache_resource
 def get_engine():
     return create_engine(
         _database_url(),
-        pool_pre_ping=True
+        pool_pre_ping=True,
+        connect_args={"sslmode": "require"}
     )
