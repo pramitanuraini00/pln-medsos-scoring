@@ -1,0 +1,578 @@
+[
+  {
+    "label": "Facebook - View/Like ≥100",
+    "platform": "Facebook",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 100,
+    "score": 1
+  },
+  {
+    "label": "Facebook - View/Like ≥1.000",
+    "platform": "Facebook",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 1000,
+    "score": 5
+  },
+  {
+    "label": "Facebook - View/Like ≥5.000",
+    "platform": "Facebook",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 5000,
+    "score": 10
+  },
+  {
+    "label": "Facebook - View/Like ≥10.000",
+    "platform": "Facebook",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 10000,
+    "score": 15
+  },
+  {
+    "label": "Facebook - View/Like ≥50.000",
+    "platform": "Facebook",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 50000,
+    "score": 50
+  },
+  {
+    "label": "Facebook - View/Like ≥100.000",
+    "platform": "Facebook",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 100000,
+    "score": 100
+  },
+  {
+    "label": "Twitter - View/Like ≥100",
+    "platform": "Twitter",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 100,
+    "score": 1
+  },
+  {
+    "label": "Twitter - View/Like ≥1.000",
+    "platform": "Twitter",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 1000,
+    "score": 5
+  },
+  {
+    "label": "Twitter - View/Like ≥5.000",
+    "platform": "Twitter",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 5000,
+    "score": 10
+  },
+  {
+    "label": "Twitter - View/Like ≥10.000",
+    "platform": "Twitter",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 10000,
+    "score": 15
+  },
+  {
+    "label": "Twitter - View/Like ≥50.000",
+    "platform": "Twitter",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 50000,
+    "score": 50
+  },
+  {
+    "label": "Twitter - View/Like ≥100.000",
+    "platform": "Twitter",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 100000,
+    "score": 100
+  },
+  {
+    "label": "Threads - View/Like ≥100",
+    "platform": "Threads",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 100,
+    "score": 1
+  },
+  {
+    "label": "Threads - View/Like ≥1.000",
+    "platform": "Threads",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 1000,
+    "score": 5
+  },
+  {
+    "label": "Threads - View/Like ≥5.000",
+    "platform": "Threads",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 5000,
+    "score": 10
+  },
+  {
+    "label": "Threads - View/Like ≥10.000",
+    "platform": "Threads",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 10000,
+    "score": 15
+  },
+  {
+    "label": "Threads - View/Like ≥50.000",
+    "platform": "Threads",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 50000,
+    "score": 50
+  },
+  {
+    "label": "Threads - View/Like ≥100.000",
+    "platform": "Threads",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 100000,
+    "score": 100
+  },
+  {
+    "label": "Instagram Feeds - View/Like ≥100",
+    "platform": "Instagram",
+    "account_type": "Medsos Unit",
+    "content_format": "feed",
+    "metric": "engagement",
+    "threshold": 100,
+    "score": 5
+  },
+  {
+    "label": "Instagram Feeds - View/Like ≥1.000",
+    "platform": "Instagram",
+    "account_type": "Medsos Unit",
+    "content_format": "feed",
+    "metric": "engagement",
+    "threshold": 1000,
+    "score": 10
+  },
+  {
+    "label": "Instagram Feeds - View/Like ≥5.000",
+    "platform": "Instagram",
+    "account_type": "Medsos Unit",
+    "content_format": "feed",
+    "metric": "engagement",
+    "threshold": 5000,
+    "score": 15
+  },
+  {
+    "label": "Instagram Feeds - View/Like ≥10.000",
+    "platform": "Instagram",
+    "account_type": "Medsos Unit",
+    "content_format": "feed",
+    "metric": "engagement",
+    "threshold": 10000,
+    "score": 50
+  },
+  {
+    "label": "Instagram Feeds - View/Like ≥50.000",
+    "platform": "Instagram",
+    "account_type": "Medsos Unit",
+    "content_format": "feed",
+    "metric": "engagement",
+    "threshold": 50000,
+    "score": 100
+  },
+  {
+    "label": "Instagram Feeds - View/Like ≥100.000",
+    "platform": "Instagram",
+    "account_type": "Medsos Unit",
+    "content_format": "feed",
+    "metric": "engagement",
+    "threshold": 100000,
+    "score": 200
+  },
+  {
+    "label": "Instagram Reels - View/Like ≥100",
+    "platform": "Instagram",
+    "account_type": "Medsos Unit",
+    "content_format": "reels",
+    "metric": "engagement",
+    "threshold": 100,
+    "score": 5
+  },
+  {
+    "label": "Instagram Reels - View/Like ≥1.000",
+    "platform": "Instagram",
+    "account_type": "Medsos Unit",
+    "content_format": "reels",
+    "metric": "engagement",
+    "threshold": 1000,
+    "score": 15
+  },
+  {
+    "label": "Instagram Reels - View/Like ≥5.000",
+    "platform": "Instagram",
+    "account_type": "Medsos Unit",
+    "content_format": "reels",
+    "metric": "engagement",
+    "threshold": 5000,
+    "score": 25
+  },
+  {
+    "label": "Instagram Reels - View/Like ≥10.000",
+    "platform": "Instagram",
+    "account_type": "Medsos Unit",
+    "content_format": "reels",
+    "metric": "engagement",
+    "threshold": 10000,
+    "score": 50
+  },
+  {
+    "label": "Instagram Reels - View/Like ≥50.000",
+    "platform": "Instagram",
+    "account_type": "Medsos Unit",
+    "content_format": "reels",
+    "metric": "engagement",
+    "threshold": 50000,
+    "score": 150
+  },
+  {
+    "label": "Instagram Reels - View/Like ≥100.000",
+    "platform": "Instagram",
+    "account_type": "Medsos Unit",
+    "content_format": "reels",
+    "metric": "engagement",
+    "threshold": 100000,
+    "score": 300
+  },
+  {
+    "label": "Tiktok - View/Like ≥100",
+    "platform": "Tiktok",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 100,
+    "score": 5
+  },
+  {
+    "label": "Tiktok - View/Like ≥1.000",
+    "platform": "Tiktok",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 1000,
+    "score": 15
+  },
+  {
+    "label": "Tiktok - View/Like ≥5.000",
+    "platform": "Tiktok",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 5000,
+    "score": 25
+  },
+  {
+    "label": "Tiktok - View/Like ≥10.000",
+    "platform": "Tiktok",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 10000,
+    "score": 50
+  },
+  {
+    "label": "Tiktok - View/Like ≥50.000",
+    "platform": "Tiktok",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 50000,
+    "score": 150
+  },
+  {
+    "label": "Tiktok - View/Like ≥100.000",
+    "platform": "Tiktok",
+    "account_type": "Medsos Unit",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 100000,
+    "score": 300
+  },
+  {
+    "label": "Youtube Short - View/Like ≥100",
+    "platform": "Youtube",
+    "account_type": "Medsos Unit",
+    "content_format": "short",
+    "metric": "engagement",
+    "threshold": 100,
+    "score": 5
+  },
+  {
+    "label": "Youtube Short - View/Like ≥1.000",
+    "platform": "Youtube",
+    "account_type": "Medsos Unit",
+    "content_format": "short",
+    "metric": "engagement",
+    "threshold": 1000,
+    "score": 15
+  },
+  {
+    "label": "Youtube Short - View/Like ≥5.000",
+    "platform": "Youtube",
+    "account_type": "Medsos Unit",
+    "content_format": "short",
+    "metric": "engagement",
+    "threshold": 5000,
+    "score": 20
+  },
+  {
+    "label": "Youtube Short - View/Like ≥10.000",
+    "platform": "Youtube",
+    "account_type": "Medsos Unit",
+    "content_format": "short",
+    "metric": "engagement",
+    "threshold": 10000,
+    "score": 50
+  },
+  {
+    "label": "Youtube Short - View/Like ≥50.000",
+    "platform": "Youtube",
+    "account_type": "Medsos Unit",
+    "content_format": "short",
+    "metric": "engagement",
+    "threshold": 50000,
+    "score": 150
+  },
+  {
+    "label": "Youtube Short - View/Like ≥100.000",
+    "platform": "Youtube",
+    "account_type": "Medsos Unit",
+    "content_format": "short",
+    "metric": "engagement",
+    "threshold": 100000,
+    "score": 300
+  },
+  {
+    "label": "Youtube Video - View/Like ≥100",
+    "platform": "Youtube",
+    "account_type": "Medsos Unit",
+    "content_format": "video",
+    "metric": "engagement",
+    "threshold": 100,
+    "score": 25
+  },
+  {
+    "label": "Youtube Video - View/Like ≥1.000",
+    "platform": "Youtube",
+    "account_type": "Medsos Unit",
+    "content_format": "video",
+    "metric": "engagement",
+    "threshold": 1000,
+    "score": 50
+  },
+  {
+    "label": "Youtube Video - View/Like ≥5.000",
+    "platform": "Youtube",
+    "account_type": "Medsos Unit",
+    "content_format": "video",
+    "metric": "engagement",
+    "threshold": 5000,
+    "score": 75
+  },
+  {
+    "label": "Youtube Video - View/Like ≥10.000",
+    "platform": "Youtube",
+    "account_type": "Medsos Unit",
+    "content_format": "video",
+    "metric": "engagement",
+    "threshold": 10000,
+    "score": 125
+  },
+  {
+    "label": "Youtube Video - View/Like ≥50.000",
+    "platform": "Youtube",
+    "account_type": "Medsos Unit",
+    "content_format": "video",
+    "metric": "engagement",
+    "threshold": 50000,
+    "score": 200
+  },
+  {
+    "label": "Youtube Video - View/Like ≥100.000",
+    "platform": "Youtube",
+    "account_type": "Medsos Unit",
+    "content_format": "video",
+    "metric": "engagement",
+    "threshold": 100000,
+    "score": 400
+  },
+  {
+    "label": "KOL Instagram - View/Like ≥5.000",
+    "platform": "Instagram",
+    "account_type": "Influencer",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 5000,
+    "score": 50
+  },
+  {
+    "label": "KOL Instagram - View/Like ≥10.000",
+    "platform": "Instagram",
+    "account_type": "Influencer",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 10000,
+    "score": 75
+  },
+  {
+    "label": "KOL Instagram - View/Like ≥50.000",
+    "platform": "Instagram",
+    "account_type": "Influencer",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 50000,
+    "score": 250
+  },
+  {
+    "label": "KOL Instagram - View/Like ≥100.000",
+    "platform": "Instagram",
+    "account_type": "Influencer",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 100000,
+    "score": 500
+  },
+  {
+    "label": "KOL Tiktok - View/Like ≥5.000",
+    "platform": "Tiktok",
+    "account_type": "Influencer",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 5000,
+    "score": 50
+  },
+  {
+    "label": "KOL Tiktok - View/Like ≥10.000",
+    "platform": "Tiktok",
+    "account_type": "Influencer",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 10000,
+    "score": 75
+  },
+  {
+    "label": "KOL Tiktok - View/Like ≥50.000",
+    "platform": "Tiktok",
+    "account_type": "Influencer",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 50000,
+    "score": 250
+  },
+  {
+    "label": "KOL Tiktok - View/Like ≥100.000",
+    "platform": "Tiktok",
+    "account_type": "Influencer",
+    "content_format": "any",
+    "metric": "engagement",
+    "threshold": 100000,
+    "score": 500
+  },
+  {
+    "label": "Homeless Media Reels - View/Like ≥5.000",
+    "platform": "Any",
+    "account_type": "SMR",
+    "content_format": "reels",
+    "metric": "engagement",
+    "threshold": 5000,
+    "score": 50
+  },
+  {
+    "label": "Homeless Media Reels - View/Like ≥10.000",
+    "platform": "Any",
+    "account_type": "SMR",
+    "content_format": "reels",
+    "metric": "engagement",
+    "threshold": 10000,
+    "score": 75
+  },
+  {
+    "label": "Homeless Media Reels - View/Like ≥50.000",
+    "platform": "Any",
+    "account_type": "SMR",
+    "content_format": "reels",
+    "metric": "engagement",
+    "threshold": 50000,
+    "score": 250
+  },
+  {
+    "label": "Homeless Media Reels - View/Like ≥100.000",
+    "platform": "Any",
+    "account_type": "SMR",
+    "content_format": "reels",
+    "metric": "engagement",
+    "threshold": 100000,
+    "score": 500
+  },
+  {
+    "label": "Homeless Media Feeds - View/Like ≥5.000",
+    "platform": "Any",
+    "account_type": "SMR",
+    "content_format": "feed",
+    "metric": "engagement",
+    "threshold": 5000,
+    "score": 45
+  },
+  {
+    "label": "Homeless Media Feeds - View/Like ≥10.000",
+    "platform": "Any",
+    "account_type": "SMR",
+    "content_format": "feed",
+    "metric": "engagement",
+    "threshold": 10000,
+    "score": 70
+  },
+  {
+    "label": "Homeless Media Feeds - View/Like ≥50.000",
+    "platform": "Any",
+    "account_type": "SMR",
+    "content_format": "feed",
+    "metric": "engagement",
+    "threshold": 50000,
+    "score": 150
+  },
+  {
+    "label": "Homeless Media Feeds - View/Like ≥100.000",
+    "platform": "Any",
+    "account_type": "SMR",
+    "content_format": "feed",
+    "metric": "engagement",
+    "threshold": 100000,
+    "score": 300
+  }
+]
