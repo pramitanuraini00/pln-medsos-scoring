@@ -139,17 +139,44 @@ def upsert_user(username, password, role, unit_name):
         else:
             c.execute(insert(profiles).values(username=username, **vals))
 
-
 def authenticate(username, password):
-    q = (select(profiles, units.c.name.label("unit_name"))
-         .join(units).where(profiles.c.username == username))
+    q = (
+        select(
+            profiles,
+            units.c.name.label("unit_name")
+        )
+        .select_from(
+            profiles.outerjoin(
+                units,
+                profiles.c.unit_id == units.c.id
+            )
+        )
+        .where(profiles.c.username == username.strip())
+    )
+
     with get_engine().connect() as c:
         r = c.execute(q).mappings().first()
-    if r and bcrypt.checkpw(password.encode(), r["password_hash"].encode()):
-        return {"username": r["username"], "role": r["role"],
-                "unit_id": r["unit_id"], "unit_name": r["unit_name"]}
-    return None
 
+    if not r:
+        return None
+
+    try:
+        password_valid = bcrypt.checkpw(
+            password.encode("utf-8"),
+            r["password_hash"].encode("utf-8")
+        )
+    except (ValueError, TypeError, AttributeError):
+        return None
+
+    if not password_valid:
+        return None
+
+    return {
+        "username": r["username"],
+        "role": r["role"],
+        "unit_id": r["unit_id"],
+        "unit_name": r["unit_name"] or "KANTOR INDUK"
+    }
 
 def unit_map():
     with get_engine().connect() as c:

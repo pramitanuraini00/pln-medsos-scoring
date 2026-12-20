@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 
@@ -8,12 +7,12 @@ from sqlalchemy import create_engine
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Membaca konfigurasi .env
-load_dotenv(ROOT / ".env")
+# Prioritaskan konfigurasi dari file .env
+load_dotenv(ROOT / ".env", override=True)
 
 
 def _database_url() -> str:
-    url = os.getenv("DATABASE_URL", "")
+    url = os.getenv("DATABASE_URL", "").strip()
 
     if not url:
         try:
@@ -23,10 +22,23 @@ def _database_url() -> str:
 
     if not url:
         raise RuntimeError(
-            "DATABASE_URL tidak ditemukan. Periksa konfigurasi Supabase."
+            "DATABASE_URL tidak ditemukan. Periksa file .env."
         )
 
-    url = url.replace("postgres://", "postgresql://", 1)
+    # Gunakan driver psycopg2
+    if url.startswith("postgres://"):
+        url = url.replace(
+            "postgres://",
+            "postgresql+psycopg2://",
+            1
+        )
+    elif url.startswith("postgresql://"):
+        url = url.replace(
+            "postgresql://",
+            "postgresql+psycopg2://",
+            1
+        )
+
     return url
 
 
