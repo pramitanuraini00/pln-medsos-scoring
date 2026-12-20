@@ -70,6 +70,7 @@ posts = Table("social_media_posts", md,
     Column("reporter", String(160), default=""),
     Column("content_format", String(30), default=""),
     Column("metric_source", String(40), default=""),
+    Column("deleted_at", DateTime, nullable=True),
     Column("created_at", DateTime, server_default=func.now()))
 post_metrics = Table("post_metrics", md,
     Column("id", Integer, primary_key=True),
@@ -101,7 +102,8 @@ def init_schema():
     # Migrasi aditif. Kolom lama dan seluruh data historis tetap dipertahankan.
     existing = {x["name"] for x in inspect(eng).get_columns("social_media_posts")}
     additions = {"sheet_score": "INTEGER", "reporter": "VARCHAR(160)",
-                 "content_format": "VARCHAR(30)", "metric_source": "VARCHAR(40)"}
+                 "content_format": "VARCHAR(30)", "metric_source": "VARCHAR(40)",
+                 "deleted_at": "TIMESTAMP"}
     with eng.begin() as c:
         for name, typ in additions.items():
             if name not in existing:
@@ -197,7 +199,7 @@ def url_exists(url):
         return c.scalar(
             select(posts.c.id).where(
                 posts.c.url_key == key,
-                posts.c.review_status.in_(["pending", "valid"])
+                (posts.c.deleted_at.is_not(None)) | posts.c.review_status.in_(["pending", "valid"])
             ).limit(1)
         ) is not None
 
@@ -231,6 +233,8 @@ def add_post(unit_id, category, publish_date, title, url, account_name, account_
             ).mappings().first()
 
             if existing:
+                if existing.get("deleted_at") is not None:
+                    raise ValueError("Tautan ini ada di Sampah. Admin Induk harus memulihkannya terlebih dahulu.")
                 if existing["review_status"] in ("pending", "valid"):
                     raise ValueError("Tautan sudah pernah dilaporkan dan masih berstatus pending atau valid.")
                 post_id = existing["id"]
@@ -271,8 +275,11 @@ def add_post(unit_id, category, publish_date, title, url, account_name, account_
     return score
 
 
-def get_posts(unit_id=None, start: date = None, end: date = None, status=None):
+def get_posts(unit_id=None, start: date = None, end: date = None, status=None, include_deleted=False):
+    """Ambil laporan aktif secara default."""
     q = select(posts, units.c.name.label("unit")).join(units).order_by(posts.c.publish_date.desc())
+    if not include_deleted:
+        q = q.where(posts.c.deleted_at.is_(None))
     if unit_id:
         q = q.where(posts.c.unit_id == unit_id)
     if start:
@@ -287,10 +294,57 @@ def get_posts(unit_id=None, start: date = None, end: date = None, status=None):
     return df
 
 
+def get_deleted_posts(unit_id=None):
+    """Mengambil laporan yang berada di Sampah."""
+    stmt = (
+        select(posts, units.c.name.label("unit"))
+        .join(units)
+        .where(posts.c.deleted_at.is_not(None))
+        .order_by(posts.c.deleted_at.desc())
+    )
+    if unit_id is not None:
+        stmt = stmt.where(posts.c.unit_id == int(unit_id))
+    with get_engine().connect() as c:
+        df = pd.read_sql(stmt, c)
+    if len(df):
+        df["publish_date"] = pd.to_datetime(df["publish_date"]).dt.date
+    return df
+
+
+def soft_delete_post(post_id, actor_role):
+    """Pindahkan laporan ke Sampah tanpa menghapus riwayat metrik."""
+    if actor_role != "admin_induk":
+        raise PermissionError("Hanya Admin Induk yang dapat menghapus laporan.")
+    with get_engine().begin() as c:
+        result = c.execute(
+            update(posts)
+            .where(posts.c.id == int(post_id), posts.c.deleted_at.is_(None))
+            .values(deleted_at=datetime.utcnow())
+        )
+        if result.rowcount == 0:
+            raise ValueError("Laporan tidak ditemukan atau sudah berada di Sampah.")
+
+
+def restore_post(post_id, actor_role):
+    """Pulihkan laporan dari Sampah."""
+    if actor_role != "admin_induk":
+        raise PermissionError("Hanya Admin Induk yang dapat memulihkan laporan.")
+    with get_engine().begin() as c:
+        result = c.execute(
+            update(posts)
+            .where(posts.c.id == int(post_id), posts.c.deleted_at.is_not(None))
+            .values(deleted_at=None)
+        )
+        if result.rowcount == 0:
+            raise ValueError("Laporan tidak ditemukan di Sampah.")
+
+
 def review_post(post_id, status, category, note, allowed_unit_id=None):
     """Simpan keputusan verifikasi. Admin unit dibatasi pada unit miliknya."""
     with get_engine().begin() as c:
         p = c.execute(select(posts).where(posts.c.id == post_id)).mappings().one()
+        if p.get("deleted_at") is not None:
+            raise ValueError("Laporan berada di Sampah. Pulihkan terlebih dahulu sebelum verifikasi.")
         if allowed_unit_id is not None and int(p["unit_id"]) != int(allowed_unit_id):
             raise PermissionError("Admin unit hanya dapat memverifikasi laporan dari unitnya sendiri.")
         rule = c.execute(select(scoring_rules).where(
@@ -363,7 +417,7 @@ def save_check(post_id, res, audit_text):
     m = {k: res.get(k) for k in ("likes", "comments", "views")}
     with get_engine().begin() as c:
         p = c.execute(select(posts).where(posts.c.id == post_id)).mappings().first()
-        if not p:
+        if not p or p.get("deleted_at") is not None:
             return
         tier_score, _ = calculate_score(p["platform"], p["account_type"],
             res.get("content_format") or p.get("content_format") or detect_format(p["platform"], p["url"], p["title"]),
